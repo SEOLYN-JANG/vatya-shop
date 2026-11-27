@@ -328,5 +328,25 @@
       var ct = document.querySelector('.detail-content .crumb-cate'); if (ct) { ct.textContent = catName(p.cats[0]); ct.href = 'list.html?cate=' + p.cats[0]; }
       render('[data-list="related"]', P.filter(function (x) { return x.id !== p.id && x.cats.indexOf(p.cats[0]) > -1; }).slice(0, 4));
     }
+    glueLast(document);
   });
+
+  /* 마지막 줄에 한 어절만 떨어지지 않게: 3어절 이상 문구의 마지막 두 어절을 줄바꿈 없는 공백으로 묶는다 */
+  var glued = new WeakSet();
+  function glueLast(root) {
+    root.querySelectorAll('p,li,dd,td,h1,h2,h3,h4,h5,h6,strong,blockquote,figcaption,.sum,.lead,.benefit div').forEach(function (el) {
+      var words = el.textContent.trim().split(/\s+/);
+      if (words.length < 3) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+      while ((n = w.nextNode())) if (/\S/.test(n.nodeValue)) last = n;
+      if (!last || glued.has(last)) return;
+      var t = last.nodeValue.replace(/\s+$/, ''), i = t.lastIndexOf(' ');
+      if (i < 1) return;
+      var tail = t.slice(t.lastIndexOf(' ', i - 1) + 1);
+      if (tail.length > 18) return;
+      last.nodeValue = t.slice(0, i) + ' ' + t.slice(i + 1) + last.nodeValue.slice(t.length);
+      glued.add(last);
+    });
+  }
+  window.VATYA.glueLast = glueLast;
 })();
