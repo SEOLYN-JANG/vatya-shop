@@ -685,3 +685,59 @@ body.menu-open .to-top,body.about-open .to-top{opacity:0;pointer-events:none}
   .best-full .head .arrows{justify-content:flex-start}
   .best-full .prd .cap{gap:2px 10px}
 }
+/* =====================================================================
+   2026-11-27 real materials (대표님 자료): cut-out tiles, detail images, designers list/page
+   ===================================================================== */
+/* cut-outs sit inside the grey tile (never cropped); white-background JPG cut-outs blend into the grey */
+.prd .img img.nk,.list-grid .prd .img img.nk{object-fit:contain !important;padding:9% !important;background:transparent !important}
+img.nk.nkj{mix-blend-mode:multiply}
+.gallery .main img.nk{object-fit:contain;padding:7%}
+.gallery .thumbs img.nk{object-fit:contain;padding:8%}
+.mega-prds .img img{object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.designers .names .prod img.nk{object-fit:contain;background:#fff;padding:28px}
+.info .sum .by{display:inline-block;margin-left:6px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* detail body: the client's 상세페이지 images stacked edge to edge, generic intro/points hidden */
+.detail-content.has-detail .open p,.detail-content.has-detail .pts{display:none}
+.detail-content .photos{display:flex;flex-direction:column;align-items:center}
+.detail-content .photos img{display:block;width:100%;max-width:1000px;height:auto;border-radius:0;margin:0}
+/* designers list: 3-column logo tiles (grey), hover = blue tile */
+.dz-page{padding-bottom:88px}
+.dz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.dz-grid li a{position:relative;display:block;aspect-ratio:4/5;background:#f2f2f2;overflow:hidden}
+.dz-grid li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.dz-grid li img.logo{mix-blend-mode:multiply}
+.dz-grid li img.hover{opacity:0}
+.dz-grid li a:hover img.hover,.dz-grid li a:focus img.hover{opacity:1}
+.dz-grid li .word{position:absolute;inset:0;display:grid;place-items:center;padding:0 12%;text-align:center;font-size:26px;font-weight:800;letter-spacing:.06em;color:#111;transition:background .35s,color .35s}
+.dz-grid li a:hover .word,.dz-grid li a:focus .word{background:var(--blue);color:#fff}
+/* designer page */
+.dz-top{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - var(--header-h))}
+.dz-photos{position:relative;background:#f2f2f2;overflow:hidden;min-height:560px}
+.dz-track img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.dz-track img.on{opacity:1}
+.dz-photos button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--blue);display:grid;place-items:center;cursor:pointer}
+.dz-photos .dz-prev{left:20px}.dz-photos .dz-next{right:20px}
+.dz-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:6px}
+.dz-dots i{width:24px;height:3px;background:#fff;opacity:.45}.dz-dots i.on{opacity:1}
+.dz-photos.single button,.dz-photos.single .dz-dots{display:none}
+.dz-text{padding:64px var(--gx) 72px 64px;display:flex;flex-direction:column;justify-content:center}
+.dz-text h1{font-size:72px;font-weight:900;color:var(--blue);letter-spacing:-.02em;line-height:1.02;text-align:center;margin-bottom:14px}
+.dz-meta{text-align:center;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:40px}
+.dz-lead{font-size:19px;font-weight:700;line-height:1.7;color:var(--blue);max-width:560px;margin:0 auto 22px}
+.dz-body{max-width:560px;margin:0 auto;font-size:16px;line-height:1.85;color:var(--ink-2)}
+.dz-body p+p{margin-top:14px}
+.dz-prods{padding:80px var(--gx) 40px}
+@media(max-width:899px){
+  .prd .img img.nk,.list-grid .prd .img img.nk{padding:7% !important}
+  .dz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dz-grid li .word{font-size:16px}
+  .dz-top{grid-template-columns:1fr;min-height:0}
+  .dz-photos{min-height:0;aspect-ratio:4/5}
+  .dz-text{padding:36px var(--gx) 48px}
+  .dz-text h1{font-size:40px}
+  .dz-meta{margin-bottom:24px}
+  .dz-lead{font-size:16px}
+  .dz-body{font-size:15px}
+  .dz-prods{padding:40px var(--gx) 20px}
+}
+@media(max-width:899px){.designers .names{padding-bottom:84px}.designers .ctl{bottom:28px}}
