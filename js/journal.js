@@ -12,7 +12,10 @@ window.VATYA_JOURNAL = [
   { id: '184', feat: { img: 'photo' }, cats: [], label: 'JOURNAL', title: '밧드야 리플렛',
     summary: '리플랫에서 밧드야의 스토리와 제품들을 확인해 보실 수 있습니다!',
     body: ['리플랫에서 밧드야의 스토리와 제품들을 확인해 보실 수 있습니다!'],
-    images: ['main', 'body01', 'body02', 'body03', 'body04', 'body05', 'body06', 'body07', 'body08', 'body09'] },
+    images: ['main', 'body01', 'body02', 'body03', 'body04', 'body05', 'body06', 'body07', 'body08', 'body09'] }
+];
+/* 11/30 업체 요청으로 2~5번(글로벌생활명품·리빙디자인페어 2024·웹사이트 리뉴얼·리빙디자인페어 2023) 비노출. 다시 쓰려면 아래를 위 배열로 옮기면 됨 */
+window.VATYA_JOURNAL_HIDDEN = [
   { id: '178', feat: { img: 'body03' }, cats: ['news'], label: '소식', title: '2024년 글로벌생활명품 선정',
     summary: '밧드야 엠보식기건조대 2024 글로벌 생활명품 선정',
     body: ['엠보 식기건조대가 2024 산업통산자원부와 한국디자인진흥원에서 진행한 글로벌 생활명품에 선정 되었습니다.'],

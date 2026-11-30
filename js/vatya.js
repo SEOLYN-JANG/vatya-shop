@@ -115,6 +115,11 @@
       return '<li><a class="jr-card" href="journal_view.html?id=' + p.id + '"><div class="img"><img src="' + jimg(p, 'cover') + '" alt="' + p.title + '" loading="lazy"></div>' +
         '<div class="txt"><em>' + p.label + '</em><strong>' + p.title + '</strong><p>' + p.summary + '</p></div></a></li>';
     }
+    /* hide journal category links with no posts, in every menu (11/30: only the leaflet is left) */
+    document.querySelectorAll('a[href*="journal.html?cate="]').forEach(function (a) {
+      var c = (a.getAttribute('href').match(/cate=(\w+)/) || [])[1];
+      if (c && c !== 'all' && !J.some(function (p) { return p.cats.indexOf(c) > -1; })) (a.parentNode.tagName === 'LI' ? a.parentNode : a).style.display = 'none';
+    });
     var jm = document.querySelector('[data-journal="main"]');
     if (jm && J.length) {
       jm.innerHTML = J.map(jcard).join('');
@@ -226,9 +231,11 @@
         var z = DZ.filter(function (x) { return x.id === id.trim(); })[0]; if (!z) return '';
         var pr = z.products.length ? byId(z.products[0]) : null;
         var photo = z.photos.length ? 'img/designers/' + z.photos[0] : (pr && pr.gallery.length ? pr.gallery[0] : '');
-        var text = z.lead || z.body.split('\n')[0];
-        var prod = pr ? '<div class="prod"><img class="' + nkCls(pr) + '" src="' + pr.img + '" alt="' + pr.name + '"><div><strong>' + pr.name + '</strong><span>' + priceHtml(pr) + '</span><a class="btn" href="detail.html?p=' + pr.id + '">제품 보러가기</a></div></div>' : '';
-        return '<div class="slide' + (k ? '' : ' on') + '"><div class="names"><div><div class="eyebrow">Designer ' + ('0' + (k + 1)).slice(-2) + '</div><div class="nm"><a href="designer_view.html?id=' + z.id + '">' + z.name + '</a></div><div class="en">' + z.place + (z.site ? ' · ' + z.site : '') + '</div><p>' + text + '</p></div>' + prod + '</div>' +
+        var text = z.lead || z.body.split(/\n{2,}/)[0].replace(/\n/g, ' ');
+        /* no collab product yet (e.g. 계량컵 before launch) → button to the designer page */
+        var prod = pr ? '<div class="prod"><img class="' + nkCls(pr) + '" src="' + pr.img + '" alt="' + pr.name + '"><div><strong>' + pr.name + '</strong><span>' + priceHtml(pr) + '</span><a class="btn" href="detail.html?p=' + pr.id + '">제품 보러가기</a></div></div>'
+          : '<a class="btn go" href="designer_view.html?id=' + z.id + '">' + (z.brand ? '브랜드' : '디자이너') + ' 보러가기</a>';
+        return '<div class="slide' + (k ? '' : ' on') + '"><div class="names"><div><div class="eyebrow">' + (z.brand ? 'Brand' : 'Designer') + ' ' + ('0' + (k + 1)).slice(-2) + '</div><div class="nm"><a href="designer_view.html?id=' + z.id + '">' + z.name + '</a></div><div class="en">' + z.place + (z.site ? ' · ' + z.site : '') + '</div><p>' + text + '</p></div>' + prod + '</div>' +
           '<div class="band"></div><div class="pic"><img src="' + photo + '" alt="' + z.name + '"></div></div>';
       }).join('');
     }
