@@ -698,6 +698,7 @@ img.nk.nkj{mix-blend-mode:multiply}
 .gallery .thumbs img.nk{object-fit:contain;padding:8%}
 .mega-prds .img img{object-fit:contain;padding:8%;mix-blend-mode:multiply}
 .designers .names .prod img.nk{object-fit:contain;background:#fff;padding:28px}
+.designers .names .prod img.nk.nkj{mix-blend-mode:normal} /* white-bg JPG cut-outs sit on the white tile, not multiplied into the blue panel */
 .info .sum .by{display:inline-block;margin-left:6px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* detail body: the client's 상세페이지 images stacked edge to edge, generic intro/points hidden */
 .detail-content.has-detail .open p,.detail-content.has-detail .pts{display:none}

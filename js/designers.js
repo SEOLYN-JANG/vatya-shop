@@ -33,7 +33,7 @@ window.VATYA_DESIGNERS = [
   { id: 'nearshore', name: 'NEARSHORE', place: 'Korea', site: '', logo: 'nearshore-logo.png', hover: 'nearshore-hover.png',
     lead: '홍익대학교 디자인컨버전스학부 출신의 팀으로, 서울디자인위크 2025에서 젊은 디자이너와 브랜드의 협업을 통해 분리수거함을 출시했습니다.',
     body: '디자인 스튜디오 NEARSHORE는 홍익대학교 출신의 이승민, 최윤혁, 문수혁, 김정현, 장윤아 디자이너로 구성된 팀입니다.\n\nNEARSHORE는 리서치와 실제적인 경험, 그리고 작업 과정에서 발생하는 시행착오를 디자인의 중요한 요소로 바라봅니다. 완성된 결과물뿐만 아니라, 그것이 만들어지기까지 축적된 과정과 맥락 역시 결과의 일부라고 생각합니다. 다양한 산업에 대한 이해를 바탕으로 가구, 제품, 그래픽, 공간 등 특정 분야에 한정되지 않는 작업을 전개하며, 각 영역의 경계를 유연하게 넘나들며 새로운 가능성을 탐구합니다.',
-    photos: ['nearshore-1.jpg'], products: [] },
+    photos: ['nearshore-1.jpg'], products: ['recycle'] },
   { id: 'polaathome', brand: true, name: 'POLA AT HOME', place: 'Korea', site: '', logo: 'polaathome-logo.jpg', hover: 'polaathome-hover.jpg',
     lead: '',
     body: '폴라앳홈은 2012년 론칭된 국내 테이블웨어 브랜드로, 온라인쇼핑몰과 함께\n성수동에 오프라인매장을 함께 운영하고 있습니다.\n\n대표적인 자체제작 테이블웨어로는 2016년 출시된 ‘ LIM 시리즈’가 있으며,\n매트하지만 부드러워 고급스러운 질감과 오래 사용해도 질리지 않는 컬러구성으로 지금까지 많은\n분들의 테이블 위에서 꾸준한 사랑을 받고 있습니다.\n\n폴라앳홈은 모든 그릇을 직접 디자인하고 국내에서 생산하며 고객과 함께 사용하는 과정에서 불편사항을 꾸준히 개선합니다.\n우리에게 안정감과 따뜻함을 주는 집에서의 생활이 더욱 즐겁고 맛있어질 수 있도록,\n곁에 오래도록 머무는 브랜드로 남고 싶습니다.\n\n매장 : 서울 성동구 성수일로10길 11, 1층 폴라앳홈',
