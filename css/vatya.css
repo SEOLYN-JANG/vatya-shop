@@ -769,3 +769,27 @@ img.nk.nkj{mix-blend-mode:multiply}
   .jr-a ol{grid-column:2;grid-row:2;margin:0 var(--gx) 36px 48px}
   .jr-a .feat{grid-column:1;grid-row:2;margin-bottom:36px}
 }
+/* 12/01 language switch (header "JP"/"KR") + Japanese pages (ja/*.html = html[lang=ja], built by tools/build-ja.py) */
+.langsw{white-space:nowrap;display:grid;place-items:center;height:40px;padding:0 8px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.langsw:hover,.langsw:focus{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+html[lang="ja"]{--font:"Pretendard JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif}
+/* Japanese has no word spaces: break by phrase where the browser can (auto-phrase), never leave 。、 at a line start */
+html[lang="ja"] body,html[lang="ja"] #about p{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
+/* Japanese menu labels are longer than the Korean ones: keep each on one line, a little smaller */
+html[lang="ja"] .gnb{font-size:16px;gap:26px;white-space:nowrap}
+html[lang="ja"] .mega-cats a{font-size:20px;white-space:nowrap}
+@media(max-width:1279px){html[lang="ja"] .gnb{font-size:14.5px;gap:16px}html[lang="ja"] .header .right{margin-left:18px}}
+@media(max-width:1023px){html[lang="ja"] .gnb{font-size:13px;gap:11px}html[lang="ja"] .header .right{margin-left:8px}}
+/* Japanese product names run longer: let them wrap instead of cutting with "…" */
+html[lang="ja"] .prd strong{white-space:normal;overflow:visible;text-overflow:clip}
+html[lang="ja"] .list-grid .prd strong{font-size:17px;line-height:1.4}
+/* mobile header has no room for the language code: the switch sits in the drawer and the full menu instead */
+@media(max-width:899px){.header .langsw{display:none}}
+/* detail (mobile): the thumbnail row must scroll inside its column, not widen the page */
+.detail-top>*{min-width:0}
+@media(max-width:899px){
+  /* Japanese, phone: name on its own line above the price (the two-column card is too narrow for both side by side) */
+  html[lang="ja"] .list-grid .prd strong{flex:0 0 calc(100% - 24px);margin:12px 12px 0;font-size:14px}
+  html[lang="ja"] .list-grid .prd .price{margin:4px 12px 0;font-size:14px}
+  html[lang="ja"] .action-btns .btn{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:14px}
+}

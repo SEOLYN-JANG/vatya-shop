@@ -2,9 +2,16 @@
 (function () {
   var P = window.VATYA_PRODUCTS || [], C = window.VATYA_CATS || [];
   var qs = new URLSearchParams(location.search);
-  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  /* language layer: ja/*.html loads js/ja.js first (VATYA_LANG, VATYA_BASE = '../', VATYA_T = UI strings keyed by the Korean original) */
+  var LANG = window.VATYA_LANG || 'ko', B = window.VATYA_BASE || '', T = window.VATYA_T || {};
+  function t(s) { return T[s] || s; }
+  if (B) P.forEach(function (p) {
+    function pre(x) { return B + x; }
+    p.img = pre(p.img); p.gallery = (p.gallery || []).map(pre); p.detail = (p.detail || []).map(pre);
+  });
+  function won(n) { return LANG === 'ja' ? '₩' + n.toLocaleString('ja-JP') : n.toLocaleString('ko-KR') + '원'; }
   function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
-  function catName(id) { for (var i = 0; i < C.length; i++) if (C[i].id === id) return C[i].name; return '전체'; }
+  function catName(id) { for (var i = 0; i < C.length; i++) if (C[i].id === id) return C[i].name; return t('전체'); }
   function priceHtml(p) {
     if (p.sale) return '<i>' + p.sale + '%</i>' + won(Math.round(p.price * (100 - p.sale) / 100)) + '<del>' + won(p.price) + '</del>';
     return won(p.price) + (p.from ? '~' : '');
@@ -15,7 +22,7 @@
   function card(p) {
     var tag = p.tag ? '<span class="tag' + (p.tag === 'NEW' ? ' new' : '') + '">' + p.tag + '</span>' : '';
     return '<li class="prd"><a href="detail.html?p=' + p.id + '"><div class="img">' + tag +
-      '<button type="button" class="wish" aria-label="찜">' + heart + '</button>' +
+      '<button type="button" class="wish" aria-label="' + t('찜') + '">' + heart + '</button>' +
       '<img class="' + nkCls(p) + '" src="' + p.img + '" alt="' + p.name + '" loading="lazy"></div>' +
       '<strong>' + p.name + '</strong><div class="sum">' + p.sum + '</div>' +
       '<div class="price">' + priceHtml(p) + '</div></a></li>';
@@ -82,7 +89,7 @@
     });
     /* back-to-top button (all pages): appears after 400px of scroll, smooth-scrolls to the top */
     var tt = document.createElement('button');
-    tt.type = 'button'; tt.className = 'to-top'; tt.setAttribute('aria-label', '맨 위로');
+    tt.type = 'button'; tt.className = 'to-top'; tt.setAttribute('aria-label', t('맨 위로'));
     tt.innerHTML = '<svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     document.body.appendChild(tt);
     tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -110,7 +117,7 @@
     }
     /* journal (data: js/journal.js) */
     var J = window.VATYA_JOURNAL || [], JC = window.VATYA_JOURNAL_CATS || [];
-    function jimg(p, name) { return 'img/journal/' + p.id + '/' + name + '.jpg'; }
+    function jimg(p, name) { return B + 'img/journal/' + p.id + '/' + name + '.jpg'; }
     function jcard(p) {
       return '<li><a class="jr-card" href="journal_view.html?id=' + p.id + '"><div class="img"><img src="' + jimg(p, 'cover') + '" alt="' + p.title + '" loading="lazy"></div>' +
         '<div class="txt"><em>' + p.label + '</em><strong>' + p.title + '</strong><p>' + p.summary + '</p></div></a></li>';
@@ -166,7 +173,7 @@
       var jlist = jc === 'all' ? J : J.filter(function (p) { return p.cats.indexOf(jc) > -1; });
       document.querySelectorAll('.cats a[data-jcate]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-jcate') === jc); });
       var jn = JC.filter(function (c) { return c.id === jc; })[0];
-      document.querySelectorAll('[data-jcate-name]').forEach(function (el) { el.textContent = jn && jc !== 'all' ? jn.name : '저널'; });
+      document.querySelectorAll('[data-jcate-name]').forEach(function (el) { el.textContent = jn && jc !== 'all' ? jn.name : t('저널'); });
       var jcnt = document.querySelector('[data-jcount]'); if (jcnt) jcnt.textContent = jlist.length;
       jl.innerHTML = jlist.length ? jlist.map(jcard).join('') : '';
       var je = document.querySelector('.jr-empty'); if (je) je.style.display = jlist.length ? 'none' : 'block';
@@ -176,7 +183,7 @@
       var pid = qs.get('id'), k = 0;
       J.forEach(function (p, idx) { if (p.id === pid) k = idx; });
       var post = J[k];
-      document.title = post.title + ' | VATYA 저널';
+      document.title = post.title + ' | ' + t('VATYA 저널');
       jv.querySelector('.vhead em').textContent = post.label;
       jv.querySelector('.vhead h1').textContent = post.title;
       jv.querySelector('.vhead p').innerHTML = post.body.join('<br>');
@@ -230,11 +237,11 @@
       dtr.innerHTML = dids.map(function (id, k) {
         var z = DZ.filter(function (x) { return x.id === id.trim(); })[0]; if (!z) return '';
         var pr = z.products.length ? byId(z.products[0]) : null;
-        var photo = z.photos.length ? 'img/designers/' + z.photos[0] : (pr && pr.gallery.length ? pr.gallery[0] : '');
+        var photo = z.photos.length ? B + 'img/designers/' + z.photos[0] : (pr && pr.gallery.length ? pr.gallery[0] : '');
         var text = z.lead || z.body.split(/\n{2,}/)[0].replace(/\n/g, ' ');
         /* no collab product yet (e.g. 계량컵 before launch) → button to the designer page */
-        var prod = pr ? '<div class="prod"><img class="' + nkCls(pr) + '" src="' + pr.img + '" alt="' + pr.name + '"><div><strong>' + pr.name + '</strong><span>' + priceHtml(pr) + '</span><a class="btn" href="detail.html?p=' + pr.id + '">제품 보러가기</a></div></div>'
-          : '<a class="btn go" href="designer_view.html?id=' + z.id + '">' + (z.brand ? '브랜드' : '디자이너') + ' 보러가기</a>';
+        var prod = pr ? '<div class="prod"><img class="' + nkCls(pr) + '" src="' + pr.img + '" alt="' + pr.name + '"><div><strong>' + pr.name + '</strong><span>' + priceHtml(pr) + '</span><a class="btn" href="detail.html?p=' + pr.id + '">' + t('제품 보러가기') + '</a></div></div>'
+          : '<a class="btn go" href="designer_view.html?id=' + z.id + '">' + t(z.brand ? '브랜드 보러가기' : '디자이너 보러가기') + '</a>';
         return '<div class="slide' + (k ? '' : ' on') + '"><div class="names"><div><div class="eyebrow">' + (z.brand ? 'Brand' : 'Designer') + ' ' + ('0' + (k + 1)).slice(-2) + '</div><div class="nm"><a href="designer_view.html?id=' + z.id + '">' + z.name + '</a></div><div class="en">' + z.place + (z.site ? ' · ' + z.site : '') + '</div><p>' + text + '</p></div>' + prod + '</div>' +
           '<div class="band"></div><div class="pic"><img src="' + photo + '" alt="' + z.name + '"></div></div>';
       }).join('');
@@ -254,7 +261,7 @@
     if (lg) {
       var cid = qs.get('cate') || 'all', q = (qs.get('q') || '').trim();
       var list = cid === 'all' ? P : P.filter(function (p) { return p.cats.indexOf(cid) > -1; });
-      if (q) { list = list.filter(function (p) { return (p.name + ' ' + p.sum).toLowerCase().indexOf(q.toLowerCase()) > -1; }); var ph = document.querySelector('.page-head p'); if (ph) ph.textContent = '"' + q + '" 검색 결과'; }
+      if (q) { list = list.filter(function (p) { return (p.name + ' ' + p.sum).toLowerCase().indexOf(q.toLowerCase()) > -1; }); var ph = document.querySelector('.page-head p'); if (ph) ph.textContent = t('"{q}" 검색 결과').replace('{q}', q); }
       var sort = qs.get('sort') || 'new';
       if (sort === 'low') list = list.slice().sort(function (a, b) { return a.price - b.price; });
       if (sort === 'high') list = list.slice().sort(function (a, b) { return b.price - a.price; });
@@ -273,7 +280,7 @@
     var dzl = document.querySelector('[data-designers="list"]');
     if (dzl && DZ.length) {
       dzl.innerHTML = DZ.map(function (z) {
-        var face = z.logo ? '<img class="logo" src="img/designers/' + z.logo + '" alt="' + z.name + '"><img class="hover" src="img/designers/' + z.hover + '" alt="">' : '<span class="word">' + z.name + '</span>';
+        var face = z.logo ? '<img class="logo" src="' + B + 'img/designers/' + z.logo + '" alt="' + z.name + '"><img class="hover" src="' + B + 'img/designers/' + z.hover + '" alt="">' : '<span class="word">' + z.name + '</span>';
         return '<li class="' + (z.logo ? '' : 'noimg') + '"><a href="designer_view.html?id=' + z.id + '" aria-label="' + z.name + '">' + face + '</a></li>';
       }).join('');
     }
@@ -282,7 +289,7 @@
       var z = DZ.filter(function (x) { return x.id === qs.get('id'); })[0] || DZ[0];
       document.title = z.name + ' | VATYA';
       var zp = z.products.map(byId).filter(Boolean);
-      var pics = z.photos.map(function (f) { return 'img/designers/' + f; });
+      var pics = z.photos.map(function (f) { return B + 'img/designers/' + f; });
       zp.forEach(function (pp) { pics = pics.concat(pp.gallery.slice(0, pics.length ? 2 : 5)); });
       var trk = dzv.querySelector('.dz-track'), dots = dzv.querySelector('.dz-dots');
       trk.innerHTML = pics.map(function (s, k) { return '<img class="' + (k ? '' : 'on') + '" src="' + s + '" alt="' + z.name + '">'; }).join('');
@@ -312,7 +319,7 @@
       dt.querySelector('.info h1').textContent = p.name;
       dt.querySelector('.info .sum').textContent = p.sum;
       dt.querySelector('.info .price').innerHTML = priceHtml(p);
-      dt.querySelector('.spec').innerHTML = Object.keys(p.spec || {}).map(function (k) { return '<div><dt>' + k + '</dt><dd>' + p.spec[k] + '</dd></div>'; }).join('') + '<div><dt>배송비</dt><dd>3,000원 (5만원 이상 무료)</dd></div>';
+      dt.querySelector('.spec').innerHTML = Object.keys(p.spec || {}).map(function (k) { return '<div><dt>' + t(k) + '</dt><dd>' + p.spec[k] + '</dd></div>'; }).join('') + '<div><dt>' + t('배송비') + '</dt><dd>' + t('3,000원 (5만원 이상 무료)') + '</dd></div>';
       var unit = p.sale ? Math.round(p.price * (100 - p.sale) / 100) : p.price, q = 1;
       var qn = dt.querySelector('.qty .ctl span'), qt = dt.querySelector('.qty b'), tt = dt.querySelector('.total b');
       function upd() { qn.textContent = q; qt.textContent = won(unit * q); tt.textContent = won(unit * q); }
@@ -325,7 +332,7 @@
       var dc = document.querySelector('.detail-content .photos');
       if (dc) {
         var det = p.detail && p.detail.length ? p.detail : (p.gallery || []);
-        dc.innerHTML = det.map(function (s) { return '<img src="' + s + '" alt="' + p.name + ' 상세" loading="lazy">'; }).join('');
+        dc.innerHTML = det.map(function (s) { return '<img src="' + s + '" alt="' + p.name + ' ' + t('상세') + '" loading="lazy">'; }).join('');
         if (p.detail && p.detail.length) document.querySelector('.detail-content').classList.add('has-detail');
       }
       if (p.designer && window.VATYA_DESIGNERS) {
@@ -335,7 +342,10 @@
       var ct = document.querySelector('.detail-content .crumb-cate'); if (ct) { ct.textContent = catName(p.cats[0]); ct.href = 'list.html?cate=' + p.cats[0]; }
       render('[data-list="related"]', P.filter(function (x) { return x.id !== p.id && x.cats.indexOf(p.cats[0]) > -1; }).slice(0, 4));
     }
-    glueLast(document);
+    /* language switch: same page and query in the other language (ko = site root, ja = /ja/) */
+    var pg = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('[data-lang]').forEach(function (a) { a.href = (LANG === 'ja' ? '../' : 'ja/') + pg + location.search; });
+    if (LANG !== 'ja') glueLast(document);
   });
 
   /* 마지막 줄에 한 어절만 떨어지지 않게: 3어절 이상 문구의 마지막 두 어절을 줄바꿈 없는 공백으로 묶는다 */
