@@ -1,6 +1,7 @@
 /* VATYA designers (2026-11-27) — same structure as vatya.co.kr/designer?cate_no=45 (logo tiles → designer page).
    lead = 대표님 자료 'Designers_with_VATYA.docx' (한국어), body = 기존 vatya.co.kr 디자이너 소개글 (원문 그대로).
-   logo/hover = vatya.co.kr 로고 타일. Anna Zimmermann · BIG-GAME 은 로고 파일 미수령 → 이름 글자 타일 (로고 받으면 logo/hover 추가)
+   logo/hover = vatya.co.kr 로고 타일. Anna Zimmermann 은 로고 파일 미수령 → 이름 글자 타일 (로고 받으면 logo/hover 추가).
+   BIG-GAME 로고 = 업체 전달 logo big-game.ai(12/04)를 다른 타일과 같은 규격(800x1000, 검정 / 파랑 바탕 흰색)으로 렌더
    photos = 대표님 자료 디자이너소개 폴더. 사진이 없는 팀은 함께 만든 제품 사진(products 의 gallery)으로 채움
    order (11/30 업체): 디자이너 8명 = Designers_with_VATYA.docx 순서, 그 뒤 브랜드(brand: true) 폴라앳홈 → 언커먼하우스. 케라피스 사진 = 11/30 업체 전달 작가 사진 */
 window.VATYA_DESIGNERS = [
@@ -11,7 +12,7 @@ window.VATYA_DESIGNERS = [
     lead: '디자이너 김예진, 이기용이 이끄는 서울 기반의 디자인 스튜디오입니다. 일상과 밀접하게 연결된 리빙 제품을 디자인하며, 2021년부터 밧드야와 함께 다양한 제품 디자인과 프로젝트를 진행해 왔습니다.',
     body: '‘BE FORMATIVE’는 이기용, 김예진 디자이너가 2020년도에 설립한 제품 기반의 디자인 스튜디오입니다.\n가구, 공간, 제품, 조명 등 산업과 공예가 만나는 접점에서 다양한 디자인 활동을 전개하고 있으며, 주로 일상과 전통에서 영감을 받아 디자인을 전개하고 있습니다.\n‘BE FORMATIVE’는 밧드야의 여러 제품을 디자인하고 있으며 브랜딩, 공간등의 영역도 함께 협업 하고있습니다.',
     photos: ['beformative-1.jpg', 'beformative-2.jpg'], products: ['basket'] },
-  { id: 'biggame', name: 'BIG-GAME', place: 'Switzerland', site: 'big-game.ch',
+  { id: 'biggame', name: 'BIG-GAME', place: 'Switzerland', site: 'big-game.ch', logo: 'biggame-logo.png', hover: 'biggame-hover.png',
     lead: 'BIG-GAME은 2004년 Augustin Scott de Martinville, Elric Petit, Grégoire Jeanmonod가 설립한 스위스 기반의 디자인 스튜디오입니다. 2026년 밧드야와 협업하여 Ladybird 가위를 출시했습니다.',
     body: '', photos: ['biggame-1.jpg', 'biggame-2.jpg'], products: ['scissors'] },
   { id: 'kerapiece', name: 'KERAPIECE', place: 'Korea', site: '@yunjung731', logo: 'kerapiece-logo.jpg', hover: 'kerapiece-hover.jpg',
