@@ -794,3 +794,22 @@ html[lang="ja"] .list-grid .prd strong{font-size:17px;line-height:1.4}
   html[lang="ja"] .list-grid .prd .price{margin:4px 12px 0;font-size:14px}
   html[lang="ja"] .action-btns .btn{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:14px}
 }
+/* 12/08 업체: designer slider arrows must not move between slides (Kerapiece/Uncommon House text is longer -> slide taller -> arrows dropped).
+   PC: every slide sits in the same grid cell, so the track is always as tall as the tallest slide.
+   Phone: stacking would leave big gaps under short slides, so the arrows are pinned right under the 4:3 photo instead. */
+.designers .track{display:grid}
+.designers .slide{position:relative;inset:auto;grid-area:1/1}
+/* ...and keep the tallest slide inside one 900px screen: intro max 4 lines here (full text on the designer page), product photo 320 */
+@media(min-width:900px){
+  .designers .names{padding-top:64px}
+  .designers .names .prod{margin-top:32px}
+  .designers .names .prod img{width:320px;height:320px}
+  .designers .names p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+}
+@media(max-width:899px){
+  .designers .track{display:block}
+  .designers .slide{position:absolute;inset:0 0 auto 0}
+  .designers .slide.on{position:relative}
+  .designers .names{padding-top:84px}
+  .designers .ctl{top:calc(75vw + 24px);bottom:auto}
+}
