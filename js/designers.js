@@ -1,11 +1,11 @@
 /* VATYA designers (2026-11-27) — same structure as vatya.co.kr/designer?cate_no=45 (logo tiles → designer page).
    lead = 대표님 자료 'Designers_with_VATYA.docx' (한국어), body = 기존 vatya.co.kr 디자이너 소개글 (원문 그대로).
-   logo/hover = vatya.co.kr 로고 타일. Anna Zimmermann 은 로고 파일 미수령 → 이름 글자 타일 (로고 받으면 logo/hover 추가).
-   BIG-GAME 로고 = 업체 전달 logo big-game.ai(12/04)를 다른 타일과 같은 규격(800x1000, 검정 / 파랑 바탕 흰색)으로 렌더
+   logo/hover = vatya.co.kr 로고 타일. 기존몰에 없던 두 팀은 업체 전달 로고를 같은 규격(800x1000, 검정 / 파랑 바탕 흰색)으로 만듦:
+   BIG-GAME = logo big-game.ai(12/04), Anna Zimmermann = 투명 PNG(12/08, 원본은 디자이너소개\Anna Zimmermann\logo anna zimmermann.png)
    photos = 대표님 자료 디자이너소개 폴더. 사진이 없는 팀은 함께 만든 제품 사진(products 의 gallery)으로 채움
    order (11/30 업체): 디자이너 8명 = Designers_with_VATYA.docx 순서, 그 뒤 브랜드(brand: true) 폴라앳홈 → 언커먼하우스. 케라피스 사진 = 11/30 업체 전달 작가 사진 */
 window.VATYA_DESIGNERS = [
-  { id: 'anna', name: 'ANNA ZIMMERMANN', place: 'Austria', site: 'annazimmermann.eu',
+  { id: 'anna', name: 'ANNA ZIMMERMANN', place: 'Austria', site: 'annazimmermann.eu', logo: 'anna-logo.png', hover: 'anna-hover.png',
     lead: '비엔나를 기반으로 활동하는 디자이너입니다. 오브젝트 디자인과 조각의 경계를 넘나들며 물질문화와 공예의 관계를 탐구합니다. 2026년 밧드야와 협업하여 계량컵을 출시했습니다.',
     body: '', photos: ['anna-1.jpg'], products: [] },
   { id: 'beformative', name: 'BE FORMATIVE', place: 'Korea', site: 'be-formative.com', logo: 'beformative-logo.png', hover: 'beformative-hover.jpg',
