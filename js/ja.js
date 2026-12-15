@@ -5,7 +5,8 @@
    brand name is kept as "VATYA" (official katakana reading not confirmed). prices stay in KRW (₩) until JPY prices are decided.
    static page text (menus, buttons, footer...) is translated by tools/build-ja.py */
 window.VATYA_LANG = 'ja';
-window.VATYA_BASE = '../';
+/* 12/15: the live site is Japanese-only with the pages in the site root; local ja/*.html previews still sit one folder down */
+window.VATYA_BASE = /\/ja\/[^\/]*$/.test(location.pathname) ? '../' : '';
 window.VATYA_T = {
   '전체': 'すべて',
   '찜': 'お気に入り',
