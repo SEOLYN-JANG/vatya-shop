@@ -9,7 +9,7 @@
     function pre(x) { return B + x; }
     p.img = pre(p.img); p.gallery = (p.gallery || []).map(pre); p.detail = (p.detail || []).map(pre);
   });
-  function won(n) { return LANG === 'ja' ? '₩' + n.toLocaleString('ja-JP') : n.toLocaleString('ko-KR') + '원'; }
+  function won(n) { return LANG === 'ja' ? '¥' + n.toLocaleString('ja-JP') : n.toLocaleString('ko-KR') + '원'; }   /* ja prices are JPY (js/ja.js, 12/15) */
   function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
   function catName(id) { for (var i = 0; i < C.length; i++) if (C[i].id === id) return C[i].name; return t('전체'); }
   function priceHtml(p) {
@@ -321,11 +321,25 @@
       dt.querySelector('.info .price').innerHTML = priceHtml(p);
       dt.querySelector('.spec').innerHTML = Object.keys(p.spec || {}).map(function (k) { return '<div><dt>' + t(k) + '</dt><dd>' + p.spec[k] + '</dd></div>'; }).join('') + '<div><dt>' + t('배송비') + '</dt><dd>' + t('3,000원 (5만원 이상 무료)') + '</dd></div>';
       var unit = p.sale ? Math.round(p.price * (100 - p.sale) / 100) : p.price, q = 1;
-      var qn = dt.querySelector('.qty .ctl span'), qt = dt.querySelector('.qty b'), tt = dt.querySelector('.total b');
+      var qn = dt.querySelector('.qty .ctl span'), qt = dt.querySelector('.qty b'), tt = dt.querySelector('.total b'), qnm = dt.querySelector('.qty .name');
       function upd() { qn.textContent = q; qt.textContent = won(unit * q); tt.textContent = won(unit * q); }
       dt.querySelector('.qty .minus').addEventListener('click', function () { if (q > 1) { q--; upd(); } });
       dt.querySelector('.qty .plus').addEventListener('click', function () { q++; upd(); });
-      dt.querySelector('.qty .name').textContent = p.name;
+      qnm.textContent = p.name;
+      /* options with their own price (js/ja.js p.opts, same list and +/- notation as the partner shop). The option that costs
+         the shown price is preselected, so the total is right from the start */
+      var osel = dt.querySelector('.opt select');
+      if (osel && p.opts && p.opts.length) {
+        var base = p.from ? p.price : (p.base || p.price);
+        osel.innerHTML = '<option value="">' + t('옵션을 선택하세요') + '</option>' + p.opts.map(function (o, k) {
+          var d = o.price - base, diff = d ? ' (' + (d > 0 ? '+' : '-') + won(Math.abs(d)) + ')' : '';
+          return '<option value="' + k + '">' + o.label + (p.from ? ' ' + won(o.price) : diff) + '</option>';
+        }).join('');
+        var pre = 0; p.opts.forEach(function (o, k) { if (o.price === p.price && !pre) pre = k + 1; });
+        osel.selectedIndex = pre || 1;
+        var pick = function () { var o = p.opts[+osel.value]; if (!o) return; unit = o.price; qnm.textContent = p.name + ' / ' + o.label; upd(); };
+        osel.addEventListener('change', pick); pick();
+      } else if (osel && LANG === 'ja') osel.closest('.opt').style.display = 'none';
       upd();
       document.querySelectorAll('[data-prd-name]').forEach(function (el) { el.textContent = p.name; });
       /* detail body = 상세페이지 images in order; when they exist the generic intro/point blocks are hidden */

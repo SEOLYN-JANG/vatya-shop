@@ -2,7 +2,7 @@
    - VATYA_BASE: ja pages live one folder down, shared img paths get this prefix (see vatya.js)
    - VATYA_T: UI strings that vatya.js writes into the page (key = the Korean original)
    - the blocks below overwrite names / descriptions of the shared data with Japanese (by id, so a new product without an entry simply stays as is)
-   brand name is kept as "VATYA" (official katakana reading not confirmed). prices stay in KRW (₩) until JPY prices are decided.
+   brand name is kept as "VATYA" (official katakana reading not confirmed). prices in JPY (¥) from ondo-select.com since 12/15.
    static page text (menus, buttons, footer...) is translated by tools/build-ja.py */
 window.VATYA_LANG = 'ja';
 /* 12/15: the live site is Japanese-only with the pages in the site root; local ja/*.html previews still sit one folder down */
@@ -18,7 +18,8 @@ window.VATYA_T = {
   '디자이너 보러가기': 'デザイナーを見る',
   '"{q}" 검색 결과': '「{q}」の検索結果',
   '배송비': '送料',
-  '3,000원 (5만원 이상 무료)': '₩3,000（₩50,000以上のご購入で送料無料）',
+  '3,000원 (5만원 이상 무료)': '¥700（¥8,000以上のご購入で送料無料）',
+  '옵션을 선택하세요': 'オプションを選択してください',
   '상세': '商品詳細',
   '구성': '仕様'
 };
@@ -26,55 +27,65 @@ window.VATYA_T = {
 (function () {
   function over(list, map) { (list || []).forEach(function (x) { var m = map[x.id]; if (m) for (var k in m) x[k] = m[k]; }); }
 
+  /* 12/15 業者依頼: 水切りラック -> 水切り, アウトレット(B級) is not sold in Japan */
   over(window.VATYA_CATS, {
-    all: { name: 'すべての商品' }, standard: { name: 'スタンダードシリーズ' }, rack: { name: '水切りラック' }, kitchen: { name: 'キッチン用品' },
-    table: { name: 'テーブルウェア' }, designer: { name: 'デザイナーズアイテム' }, set: { name: 'セット商品' }, bgrade: { name: 'アウトレット' }
+    all: { name: 'すべての商品' }, standard: { name: 'スタンダードシリーズ' }, rack: { name: '水切り' }, kitchen: { name: 'キッチン用品' },
+    table: { name: 'テーブルウェア' }, designer: { name: 'デザイナーズアイテム' }, set: { name: 'セット商品' }
   });
+  var CA = window.VATYA_CATS || [];
+  for (var c = CA.length - 1; c >= 0; c--) if (CA[c].id === 'bgrade') CA.splice(c, 1);
 
-  /* products: name, and sum only where the original has Korean text (pure size / material lines are shared) */
+  /* products (12/15 業者依頼): name and price = the partner's Japanese shop ondo-select.com (checked 2026-12-15).
+     jpy = the price ondo shows on the product (its base option), opt = [label, price] exactly as ondo's option list.
+     Products made of several ondo items (tgrid, tray, rack550) list each item as an option and show the lowest price with "~".
+     hide = not on ondo yet (no JPY price) -> left off the Japanese site until the partner's price list arrives.
+     sum only where the original has Korean text (pure size / material lines are shared) */
   var PR = {
-    apole450: { name: 'スタンダード Aポール 450mm', sum: '480mm ~ 575mm（Aポール450mmの場合）, 18-8 stainless steel, 19.1Ø' },
-    apole550: { name: 'スタンダード Aポール 550mm・650mm' },
-    rack450: { name: 'スタンダード 水切りラック 450mm', sum: '710mm X 220mm X 480mm ~ 575mm（Aポール450mmの場合）, 18-8 stainless steel, 1.2T, 19.1Ø' },
-    rack550: { name: 'スタンダード 水切りラック 550mm・650mm' },
-    holders: { name: 'スマホスタンド・角型ホルダー・ふきん&ゴム手袋ハンガー', sum: 'スマホスタンド ₩30,000・角型ホルダー ₩35,000・ふきん&ゴム手袋ハンガー ₩25,000, 18-8 stainless steel, 1.2T' },
-    compact: { name: 'コンパクト 水切りラック' },
-    emboss: { name: 'エンボス 水切りラック' },
-    arack: { name: 'A型 水切りラック' },
-    brack: { name: 'B型 水切りラック' },
-    amulti: { name: 'A型 マルチラック' },
-    bmulti: { name: 'B型 マルチラック' },
-    spoon: { name: '縦型 カトラリースタンド' },
-    cupboard: { name: 'コップ&まな板ホルダー' },
-    kitchenrack: { name: 'キッチンラック' },
-    sinkrack: { name: 'シンクラック' },
-    hook: { name: 'フックバスケット' },
-    bin2: { name: '生ごみ入れ 2L' },
-    bin3: { name: '生ごみ入れ 3L' },
-    scissors: { name: 'VATYA レディバード ステンレスキッチンばさみ', sum: '細かな刃で刃先までムラなく切れ、さまざまな食材をひと切りですっきりカットできるキッチンばさみ' },
-    mixbowl: { name: 'VATYA スタンダード ミキシングボウル', sum: '単品 ₩20,000・3点セット ₩75,000, ステンレス製の多用途ボウル（3サイズ）' },
-    dishtub: { name: '洗い桶' },
-    grid: { name: 'スタンダード グリッド（バット用）', sum: 'スタンダード バットにぴったり重なる、目の細かいグリッド, 18-8 stainless steel' },
-    vat: { name: 'スタンダード バット', sum: 'フタのパターンとチャンバー型の本体が特徴の多用途バット, 18-8 stainless steel' },
-    rice: { name: '米びつ' },
-    tgrid: { name: '角型・角型ハーフ・丸型 グリッド', sum: '235×235mm ₩10,000・235×120mm ₩9,000・180×180mm ₩9,000, 18-8 stainless steel, 2Ø, 3Ø' },
-    tray: { name: 'アンバランス 角型・丸型トレー', sum: '角型 280×250mm ₩20,000・丸型 240×190mm ₩17,000, Aluminium, 1.5T' },
-    warmsq: { name: 'ウォームシリーズ 角型' },
-    warmround: { name: 'ウォームシリーズ 丸型' },
-    tissue: { name: '[VATYA × UNCOMMON HOUSE] ティッシュケース', sum: '273mm X 118mm X 118mm, ステンレス × カラーカバー' },
-    woven: { name: 'VATYA ウーブンバスケット', sum: 'Livia Lauberとともに作った、テーブル用バスケットシリーズ' },
-    tooth: { name: 'VATYA 歯ブラシスタンド', sum: 'デザイナー、シム・スンヨンによる歯ブラシスタンド（Pinch Series）' },
-    cutmatt: { name: 'カトラリー マット' },
-    cutblack: { name: 'カトラリー ブラック' },
-    kera: { name: '[KERAPIECE × VATYA] 陶器のカトラリースタンド', sum: '100mm X 150mm（差し込み口の内径 86mm）, 陶器' },
-    recycle: { name: 'VATYA 分別ゴミ箱' },
-    basket: { name: 'ランドリーバスケット', sum: 'トレー 405 X 346 X 105mm（キャスター含む）/ バスケット（大）400 X 300 X 450mm / バスケット（小）300 X 150 X 300mm, 18-8 stainless steel' }
+    apole450: { hide: true }, apole550: { hide: true }, holders: { hide: true }, compact: { hide: true }, hook: { hide: true },
+    rack450: { name: 'スタンダード水切り 450㎜', jpy: 49060, sum: '710mm X 220mm X 480mm ~ 575mm（Aポール450mmの場合）, 18-8 stainless steel, 1.2T, 19.1Ø' },
+    rack550: { name: 'スタンダード水切り 550㎜・650㎜', jpy: 51060, opt: [['550㎜', 51060], ['650㎜', 51060]] },
+    emboss: { name: 'エンボス水切り', jpy: 17490 },
+    arack: { name: 'Aタイプ水切り', jpy: 14190 },
+    brack: { name: 'Bタイプ水切り', jpy: 14740 },
+    amulti: { name: 'Aタイプ マルチラック', jpy: 7040 },
+    bmulti: { name: 'Bタイプ マルチラック', jpy: 6600 },
+    spoon: { name: 'カトラリースタンド', jpy: 3520 },
+    cupboard: { name: 'カップ・まな板ホルダー', jpy: 1760 },
+    kitchenrack: { name: 'キッチンラック', jpy: 4180 },
+    sinkrack: { name: 'シンクラック', jpy: 3740 },
+    bin2: { name: '生ごみ処理容器 2L', jpy: 8140 },
+    bin3: { name: '生ごみ処理容器 3L', jpy: 8440 },
+    scissors: { name: 'レディバードシザーズ', jpy: 8800, sum: '細かな刃で刃先までムラなく切れ、さまざまな食材をひと切りですっきりカットできるキッチンばさみ' },
+    mixbowl: { name: 'スタンダード ミキシングボウルセット', jpy: 1870, opt: [['S', 1870], ['M', 2370], ['L', 2870]], sum: 'ステンレス製の多用途ボウル（S・M・L）' },
+    dishtub: { name: '洗い桶', jpy: 7590 },
+    grid: { name: 'スタンダードグリッド', jpy: 1210, opt: [['GR11', 1210], ['GR24', 1100], ['GR12', 1100]], sum: 'スタンダードバットにぴったり重なる、目の細かいグリッド, 18-8 stainless steel' },
+    vat: { name: 'スタンダードバット', jpy: 7370, sum: 'フタのパターンとチャンバー型の本体が特徴の多用途バット, 18-8 stainless steel',
+      opt: [['1170 (1/1 × 70mm)', 7370], ['1150 (1/1× 50mm)', 7260], ['1270 (1/2 × 70mm)', 6160], ['1250 (1/2 X 50mm)', 6050], ['2470 (2/4×70mm)', 6160], ['2450 (2/4×50mm)', 5940]] },
+    rice: { name: '米びつ', jpy: 24200, opt: [['米1.5kg', 24200], ['米2.5kg', 24500], ['米10kg以上 (計量カップ付き)', 29200]] },
+    tgrid: { name: 'スクエアグリッド・スクエアハフグリッド・ラウンドグリッド', from: true, opt: [['スクエアグリッド 235×235mm', 1320], ['スクエアハフグリッド 235×120mm', 990], ['ラウンドグリッド 180×180mm', 990]], sum: '235×235mm・235×120mm・180×180mm, 18-8 stainless steel, 2Ø, 3Ø' },
+    tray: { name: 'アンバランス スクエアトレー・ラウンドトレー', from: true, opt: [['アンバランス スクエアトレー 280×250mm', 1980], ['アンバランス ラウンドトレー 240×190mm', 2310]], sum: '角型 280×250mm・丸型 240×190mm, Aluminium, 1.5T' },
+    warmsq: { name: 'warmシリーズ スクエア型', jpy: 5280 },
+    warmround: { name: 'warmシリーズ ラウンド型', jpy: 4180 },
+    tissue: { name: 'ティッシュケース', jpy: 16170, opt: [['ウォールナッツ', 16170], ['バター', 16170], ['アイボリー', 16170], ['オリーブ', 16170], ['ハワイアンブルー', 16170]], sum: '273mm X 118mm X 118mm, ステンレス × カラーカバー' },
+    woven: { name: 'ウーブンバスケット', jpy: 7810, opt: [['円型', 7810], ['楕円型', 7700]], sum: 'Livia Lauberとともに作った、テーブル用バスケットシリーズ' },
+    tooth: { name: '歯ブラシスタンド', jpy: 4840, opt: [['ブルー', 7040], ['ホワイト', 5060], ['ステン', 4840], ['シルバー', 7040]], sum: 'デザイナー、シム・スンヨンによる歯ブラシスタンド（Pinch Series）' },
+    cutmatt: { name: 'カトラリー シルバー', jpy: 1450, from: true, opt: [['シルバー デザート用 フォーク', 1750], ['シルバー デザート用 スプーン', 1450], ['シルバー デザート用 ナイフ', 1450], ['シルバー テーブル用 フォーク', 1750], ['シルバー テーブル用 スプーン', 1650], ['シルバー テーブル用 ナイフ', 2250]] },
+    cutblack: { name: 'カトラリー ブラック', jpy: 1450, from: true, opt: [['ブラック デザート用 フォーク', 1450], ['ブラック デザート用 スプーン', 1450], ['ブラック デザート用 ナイフ', 1450], ['ブラック テーブル用 フォーク', 1750], ['ブラック テーブル用 スプーン', 1650], ['ブラック テーブル用 ナイフ', 2250]] },
+    kera: { name: 'セラミックカトラリースタンド', jpy: 13200, opt: [['ベジュー', 13200], ['グレー', 13200]], sum: '100mm X 150mm（差し込み口の内径 86mm）, 陶器' },
+    recycle: { name: 'ゴミ箱ホルダー', jpy: 6050 },
+    basket: { name: 'ステンレスランドリーバスケット', jpy: 22550, sum: 'トレー 405 X 346 X 105mm（キャスター含む）/ バスケット（大）400 X 300 X 450mm / バスケット（小）300 X 150 X 300mm, 18-8 stainless steel' }
   };
-  (window.VATYA_PRODUCTS || []).forEach(function (p) {
-    var m = PR[p.id]; if (!m) return;
+  var PA = window.VATYA_PRODUCTS || [];
+  for (var i = PA.length - 1; i >= 0; i--) {
+    var p = PA[i], m = PR[p.id];
+    if (!m || m.hide) { PA.splice(i, 1); continue; }   /* no yen price -> not on the Japanese site */
     p.name = m.name; if (m.sum) p.sum = m.sum;
+    var lo = m.opt ? Math.min.apply(null, m.opt.map(function (o) { return o[1]; })) : m.jpy;
+    p.price = m.from ? lo : (m.jpy || lo); p.from = !!m.from; p.sale = 0;
+    p.opts = m.opt ? m.opt.map(function (o) { return { label: o[0], price: o[1] }; }) : null;
+    p.base = m.jpy || lo;
     p.spec = { '仕様': p.sum };
-  });
+  }
 
   /* designers: lead = short intro (main slide + top of the designer page), body = long intro */
   over(window.VATYA_DESIGNERS, {
